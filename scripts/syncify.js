@@ -1,6 +1,7 @@
 /* eslint-disable */
 const fs = require("fs");
 const path = require("path");
+const glob = require("glob");
 
 const srcDir = path.join(__dirname, "../src");
 const srcFiles = fs.readdirSync(srcDir).map(file => path.join(srcDir, file));
@@ -31,7 +32,7 @@ fs.writeFileSync(
 const syncTestDir = path.join(__dirname, "../sync-test");
 fs.mkdirSync(syncTestDir, { recursive: true });
 
-fs.writeFileSync(path.join(syncTestDir, 'reasynced.js'), 
+fs.writeFileSync(path.join(syncTestDir, 'reasynced.js'),
 ` // use the sync library but make it async anyway, so that tests relying on moch-as-promised work
 const syncJsonata = require('../sync/jsonata');
 module.exports = (...args) => {
@@ -46,7 +47,7 @@ module.exports = (...args) => {
 `);
 
 fs.mkdirSync(syncTestDir, { recursive: true });
-const testFiles = fs.globSync('test/**/*.*')
+const testFiles = glob.sync('test/**/*.*')
 
 testFiles.forEach(file => {
     if (file.includes('async-function.js')) return; // async behaviour not supported in "sync" mode
